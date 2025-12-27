@@ -1,36 +1,33 @@
+<img src="App/img/soc-invader-banner.jpg" width="100%" alt="SOC Invader Banner" />
 
-<img src="https://raw.githubusercontent.com/p3hndrx/B-B-Shuffle/Engine-V1/App/img/bb-logo.png" width="500px"
-     alt="BackDoors & Breaches"
-     style="float: left; margin-right: 10px;" />
+# SOC Invader
 
-# B&B-Shuffle - AI Solo Mode Edition
+An arcade-style, AI-powered solo experience for [Backdoors & Breaches](https://www.blackhillsinfosec.com/projects/backdoorsandbreaches/) - the incident response card game.
 
-A web-based dashboard for playing [Backdoors & Breaches](https://www.blackhillsinfosec.com/projects/backdoorsandbreaches/) with an **AI-powered Incident Master** for solo play.
-
-Backdoors & Breaches is the property of [Black Hills InfoSec](https://www.blackhillsinfosec.com/). It is a great tool for conducting incident response walkthroughs and training seminars.
+Backdoors & Breaches is the property of [Black Hills InfoSec](https://www.blackhillsinfosec.com/). SOC Invader transforms it into a solo training game with an AI Incident Master.
 
 ---
 
-## What's New: AI Solo Mode
+## About SOC Invader
 
-This fork adds an **AI Incident Master** that allows you to play Backdoors & Breaches solo! The AI:
+SOC Invader brings the tabletop IR training game to life with:
 
-- Hides the attack scenario from you (the player)
-- Generates contextual clues based on your investigation procedures and dice rolls
-- Provides narrative immersion for IR training
-- Supports multiple LLM providers (Claude and OpenAI)
+- **AI Incident Master** - An AI opponent that hides the attack scenario and feeds you clues
+- **Arcade SOC Theme** - Dark, futuristic Security Operations Center aesthetic
+- **Solo Gameplay** - Practice incident response without needing a game master
+- **LLM Integration** - Supports Claude and OpenAI for dynamic, contextual clues
 
 ---
 
 ## Quick Start
 
-### 1. Open the Application
+### 1. Launch the Game
 
-**Option A: Direct File Opening (Simplest)**
+**Option A: Direct File Opening**
 1. Navigate to the project directory
-2. Open `App/index.html` directly in your web browser
+2. Open `App/index.html` in your web browser
 
-**Option B: Using a Local HTTP Server (Recommended)**
+**Option B: Local HTTP Server (Recommended)**
 ```bash
 # Python 3
 python -m http.server 8000
@@ -42,77 +39,89 @@ Then navigate to: `http://localhost:8000/App/`
 
 ### 2. Enable Solo Mode
 
-1. Click the **"Solo Mode: OFF"** button (top-left area) to enable AI mode
-2. The AI chat panel will appear on the right side
-3. Scenario cards will be hidden from you
+1. Click **"Solo Mode: OFF"** button to activate the AI
+2. The Incident Master panel appears on the right
+3. Scenario cards are hidden from you
 
-### 3. Configure AI (Optional but Recommended)
+### 3. Configure AI (Optional)
 
-For the best experience, configure an LLM API key:
+For the best experience, add your LLM API key:
 
-1. Click the **gear icon** in the AI panel header
-2. Select your provider (Claude or OpenAI)
+1. Click the **gear icon** in the Incident Master panel
+2. Select provider: **Claude** or **OpenAI**
 3. Enter your API key:
-   - **Claude**: Get key from [console.anthropic.com](https://console.anthropic.com/)
-   - **OpenAI**: Get key from [platform.openai.com](https://platform.openai.com/)
-4. Select your preferred model
-5. Click **Save**
+   - Claude: [console.anthropic.com](https://console.anthropic.com/)
+   - OpenAI: [platform.openai.com](https://platform.openai.com/)
+4. Choose your model and click **Save**
 
-> **Note:** The game works without an API key using built-in clues, but the AI-generated clues provide a much richer experience.
+> The game works without an API key using built-in clues, but AI-generated clues are more immersive.
 
-### 4. Play!
+### 4. Play
 
-1. **Select a procedure card** - Click on any procedure to select it for investigation
-2. **Roll the dice** - Use the "Roll Dice" button in the Game Progress panel
-3. **Read the AI's clue** - The Incident Master will provide clues based on your roll
-4. **Make an accusation** - When ready, click "Make Accusation" to guess the attack chain
-5. **Win or lose** - Correctly identify all 4 attack cards before running out of turns!
+1. **Select a procedure** - Click any procedure card to investigate
+2. **Roll the dice** - Hit "Roll Dice" in Game Progress
+3. **Get your clue** - The Incident Master responds based on your roll
+4. **Make your accusation** - Identify the 4-card attack chain before time runs out
 
 ---
 
-## Game Rules (Solo Mode)
+## Game Rules
 
-- You have **10 turns** to identify the hidden attack chain
-- Each turn: Select a procedure → Roll dice → Get a clue
-- **Roll results:**
-  - 1 (Critical Fail): Misleading information + Inject event
-  - 2-10 (Failure): No useful information
-  - 11-14 (Partial): Vague hint
-  - 15-19 (Success): Clear clue
-  - 20 (Critical Success): Detailed evidence + Inject event
-- **Established Procedures** get a +3 bonus to rolls
-- **Make an accusation** anytime to guess the 4 attack cards
-- **Win** by correctly identifying all 4 cards, **Lose** if you run out of turns
+| Turns | 10 turns to identify the attack chain |
+|-------|---------------------------------------|
+| Goal | Correctly identify all 4 attack cards |
+
+### Each Turn
+1. Select a procedure card
+2. Roll the D20
+3. Receive a clue from the Incident Master
+
+### Roll Results
+
+| Roll | Result | What Happens |
+|------|--------|--------------|
+| 1 | Critical Fail | Misleading info + Inject event |
+| 2-10 | Failure | No useful information |
+| 11-14 | Partial | Vague hint |
+| 15-19 | Success | Clear clue |
+| 20 | Critical Success | Detailed evidence + Inject event |
+
+### Bonuses
+- **Established Procedures** (top row) get **+3** to rolls
+
+### Win/Lose
+- **Win**: Correctly identify all 4 attack cards
+- **Lose**: Run out of turns
 
 ---
 
 ## Features
 
-### Original Features
-- Dice rolling with modifiers
-- Card shuffling and random scenario generation
-- Multiple card decks (CoreV1, CoreV2.1, CoreV3, ICS/OTv1)
-- Inject cards for random events
-- Draggable turn counters
-- Lightbox card viewer
-- DM controls for multiplayer sessions
-
-### AI Solo Mode Features
-- AI Incident Master chat panel
-- Hidden scenario cards
+### Gameplay
+- AI-powered Incident Master
+- Hidden scenario system
 - Contextual clue generation
 - Investigation history tracking
-- Accusation system with win/lose conditions
-- Support for Claude and OpenAI APIs
-- Fallback to built-in clues when no API configured
+- Accusation system
+
+### Visuals
 - Dark SOC-themed UI
+- Animated background
+- Arcade-style typography
+- Card lightbox viewer
+
+### Technical
+- Multiple LLM providers (Claude/OpenAI)
+- Fallback clues when offline
+- Multiple card decks (CoreV1, CoreV2.1, CoreV3, ICS/OTv1)
+- No backend required - runs in browser
 
 ---
 
-## API Costs (Estimated)
+## Estimated API Costs
 
-| Provider | Model | Cost per Game |
-|----------|-------|---------------|
+| Provider | Model | Per Game |
+|----------|-------|----------|
 | Claude | Sonnet | ~$0.03 |
 | Claude | Haiku | ~$0.005 |
 | OpenAI | GPT-4o | ~$0.05 |
@@ -120,60 +129,46 @@ For the best experience, configure an LLM API key:
 
 ---
 
-## File Structure
+## Project Structure
 
 ```
 App/
-├── index.html              # Main application
+├── index.html              # Main game
 ├── css/
-│   ├── ai-panel.css        # AI chat panel styles
-│   └── soc-theme.css       # Dark SOC theme
+│   ├── ai-panel.css        # Incident Master panel
+│   └── soc-theme.css       # SOC Invader theme
 ├── js/
-│   ├── ai-master.js        # Core AI game logic
-│   ├── ai-settings.js      # API key management
-│   ├── ai-prompts.js       # LLM prompt templates
-│   ├── ai-llm-service.js   # LLM API abstraction
-│   └── card-metadata.json  # Card detection mappings
-├── decks/                  # Card deck images
-└── img/                    # UI images and assets
+│   ├── ai-master.js        # AI game logic
+│   ├── ai-settings.js      # API configuration
+│   ├── ai-prompts.js       # LLM prompts
+│   ├── ai-llm-service.js   # LLM API layer
+│   └── card-metadata.json  # Card mappings
+├── decks/                  # Card images
+└── img/                    # Assets
 ```
 
 ---
 
-## Technical Requirements
+## Security
 
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- No backend server required - runs entirely in browser
-- API key stored in browser localStorage (never sent to any server except the LLM provider)
+Your API key is stored in browser localStorage and sent only to Claude/OpenAI APIs directly. Never transmitted elsewhere.
 
----
-
-## Security Note
-
-Your API key is stored locally in your browser's localStorage and is only sent directly to the Claude/OpenAI API endpoints. It is never transmitted to any other server.
-
-- Only use on trusted personal devices
-- Clear your API key when using shared computers
-- The application makes direct browser-to-API calls
+- Use on trusted devices only
+- Clear API key on shared computers
 
 ---
 
 ## Credits
 
-### Original Project
-- [B&B-Shuffle](https://github.com/p3hndrx/B-B-Shuffle) by p3hndrx
-- [Backdoors & Breaches](https://www.blackhillsinfosec.com/projects/backdoorsandbreaches/) by Black Hills InfoSec
+### Original Game
+- [Backdoors & Breaches](https://www.blackhillsinfosec.com/projects/backdoorsandbreaches/) by **Black Hills InfoSec**
+- [B&B-Shuffle](https://github.com/p3hndrx/B-B-Shuffle) by **p3hndrx**
 
-### Libraries Used
+### Libraries
 - [Lightbox2](https://lokeshdhakar.com/projects/lightbox2/) by Lokesh Dhakar
 - [jQuery](https://jquery.com/)
-- [Google Fonts](https://fonts.google.com/)
-
-### AI Solo Mode
-- AI integration and solo mode gameplay mechanics
 
 ---
 
 <img src="https://raw.githubusercontent.com/p3hndrx/B-B-Shuffle/Engine-V1/App/img/blackhills-logo.png" width="200px"
-     alt="Black Hills InfoSec"
-     style="float: left; margin-right: 10px;" />
+     alt="Black Hills InfoSec" />
