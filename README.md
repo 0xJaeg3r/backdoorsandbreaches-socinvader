@@ -17,6 +17,8 @@ SOC Invader brings the tabletop IR training game to life with:
 - **Solo Gameplay** - Practice incident response without needing a game master
 - **LLM Integration** - Supports Claude and OpenAI for dynamic, contextual clues
 
+<img src="App/img/soc-invader-screenshot-04.jpg" width="100%" alt="SOC Invader Gameplay Screenshot" />
+
 ---
 
 ## Quick Start
