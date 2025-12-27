@@ -1,0 +1,816 @@
+{
+  "version": "1.0",
+  "description": "AI metadata for Backdoors & Breaches CoreV3 deck",
+
+  "procedures": {
+    "033": {
+      "id": "server_analysis",
+      "name": "Server Analysis",
+      "category": "endpoint",
+      "detects": ["pivot", "persist", "c2"]
+    },
+    "034": {
+      "id": "siem_analysis",
+      "name": "SIEM Log Analysis",
+      "category": "logs",
+      "detects": ["initial", "pivot", "persist", "c2"]
+    },
+    "035": {
+      "id": "firewall_analysis",
+      "name": "Firewall Log Analysis",
+      "category": "network",
+      "detects": ["initial", "c2"]
+    },
+    "036": {
+      "id": "network_hunting",
+      "name": "Network Threat Hunting",
+      "category": "network",
+      "detects": ["pivot", "c2"]
+    },
+    "037": {
+      "id": "active_defense",
+      "name": "Active Defense and Cyber Deception",
+      "category": "deception",
+      "detects": ["pivot", "persist"]
+    },
+    "038": {
+      "id": "endpoint_protection",
+      "name": "Endpoint Security Protection Analysis",
+      "category": "endpoint",
+      "detects": ["initial", "persist"]
+    },
+    "039": {
+      "id": "ueba",
+      "name": "User and Entity Behavior Analysis (UEBA)",
+      "category": "behavior",
+      "detects": ["initial", "pivot"]
+    },
+    "040": {
+      "id": "endpoint_analysis",
+      "name": "Endpoint Analysis",
+      "category": "endpoint",
+      "detects": ["pivot", "persist", "c2"]
+    },
+    "041": {
+      "id": "isolation",
+      "name": "Isolation",
+      "category": "containment",
+      "detects": []
+    },
+    "042": {
+      "id": "crisis_management",
+      "name": "Crisis Management",
+      "category": "management",
+      "detects": []
+    },
+    "043": {
+      "id": "memory_analysis",
+      "name": "Memory Analysis",
+      "category": "forensics",
+      "detects": ["pivot", "persist", "c2"]
+    },
+    "044": {
+      "id": "cloud_log_analysis",
+      "name": "Cloud Event Log Analysis",
+      "category": "logs",
+      "detects": ["initial", "pivot", "c2"]
+    },
+    "045": {
+      "id": "permissions_audit",
+      "name": "Permissions Audit",
+      "category": "logs",
+      "detects": ["pivot", "persist"]
+    }
+  },
+
+  "scenarios": {
+    "initial": {
+      "001": {
+        "name": "Phishing",
+        "description": "Attacker sent phishing email with malicious attachment or link to gain initial access",
+        "clueHints": {
+          "strong": [
+            "Email logs show a message with a malicious attachment opened by the user",
+            "Macro execution detected in Office document shortly before the incident",
+            "User reported clicking a link that prompted for credentials"
+          ],
+          "partial": [
+            "Suspicious email activity around the time of initial compromise",
+            "Some Office documents were opened with macros enabled recently",
+            "User's mailbox shows interaction with external sender"
+          ],
+          "weak": [
+            "Email gateway processed higher than normal volume",
+            "Some users reported spam-like messages",
+            "Mail flow logs show external communication"
+          ]
+        }
+      },
+      "002": {
+        "name": "Web Server Compromise",
+        "description": "Attacker exploited vulnerability in internet-facing web application",
+        "clueHints": {
+          "strong": [
+            "Web server logs show SQL injection attempts followed by successful exploitation",
+            "Webshell detected in web server directory with recent timestamp",
+            "WAF logs show blocked attacks, but some payloads got through"
+          ],
+          "partial": [
+            "Unusual POST requests in web application logs",
+            "Web server showing unexpected outbound connections",
+            "Application errors increased around incident timeframe"
+          ],
+          "weak": [
+            "Web traffic patterns look slightly anomalous",
+            "Some 500 errors in web logs",
+            "External scanning activity detected against web servers"
+          ]
+        }
+      },
+      "003": {
+        "name": "Unauthorized Cloud Access",
+        "description": "Attacker gained access through misconfigured cloud service or stolen cloud credentials",
+        "clueHints": {
+          "strong": [
+            "Cloud audit logs show login from unusual geographic location",
+            "API tokens were used from IP addresses not matching corporate ranges",
+            "OAuth application granted excessive permissions recently"
+          ],
+          "partial": [
+            "Cloud service showing access from new device or location",
+            "Some API calls made outside business hours",
+            "Cloud storage accessed more frequently than baseline"
+          ],
+          "weak": [
+            "Cloud usage metrics slightly elevated",
+            "Some authentication events from cloud services",
+            "External cloud connections observed"
+          ]
+        }
+      },
+      "004": {
+        "name": "Insider Threat",
+        "description": "Malicious or compromised insider with legitimate access abused their privileges",
+        "clueHints": {
+          "strong": [
+            "Authorized user accessing resources outside their normal pattern",
+            "Large data transfers to personal devices detected",
+            "Employee with access notice exhibited unusual behavior"
+          ],
+          "partial": [
+            "User accessing systems they don't normally touch",
+            "After-hours activity from an internal account",
+            "Some data movement to removable media"
+          ],
+          "weak": [
+            "User activity patterns show minor deviations",
+            "Some after-hours logins detected",
+            "Internal network traffic slightly elevated"
+          ]
+        }
+      },
+      "005": {
+        "name": "External Password Spray",
+        "description": "Attacker tried common passwords across many accounts until one worked",
+        "clueHints": {
+          "strong": [
+            "Multiple failed authentication attempts across many accounts from same source",
+            "Account lockouts spiked, followed by successful login to one account",
+            "Authentication logs show same password tried against many users"
+          ],
+          "partial": [
+            "Elevated failed login attempts across the organization",
+            "Some accounts showing authentication failures",
+            "Login attempt patterns look automated"
+          ],
+          "weak": [
+            "Authentication volume higher than baseline",
+            "Some failed logins in the logs",
+            "Account lockout policy triggered for a few users"
+          ]
+        }
+      },
+      "006": {
+        "name": "Trusted Relationship",
+        "description": "Attacker compromised third-party vendor or partner to gain access",
+        "clueHints": {
+          "strong": [
+            "Third-party vendor account used to access systems outside normal scope",
+            "VPN connection from partner organization preceded malicious activity",
+            "Contractor credentials used from unexpected location"
+          ],
+          "partial": [
+            "Partner connection showing unusual access patterns",
+            "Third-party integration behaving differently than baseline",
+            "Vendor account active outside maintenance window"
+          ],
+          "weak": [
+            "Some third-party connections observed",
+            "Vendor access logs show activity",
+            "External trust relationships were active"
+          ]
+        }
+      },
+      "007": {
+        "name": "Social Engineering",
+        "description": "Attacker manipulated employee through phone or in-person deception",
+        "clueHints": {
+          "strong": [
+            "Help desk records show user was talked into providing credentials over phone",
+            "Password reset requested via social engineering of IT staff",
+            "User reported unusual phone call before account was compromised"
+          ],
+          "partial": [
+            "Password reset performed outside normal process",
+            "User account behavior changed after reported phone call",
+            "Help desk ticket mentions caller claiming to be IT"
+          ],
+          "weak": [
+            "Some password resets in the logs",
+            "Help desk received unusual requests",
+            "User reported suspicious phone call"
+          ]
+        }
+      },
+      "008": {
+        "name": "Bring Your Own (Exploited) Device",
+        "description": "Attacker used compromised personal device on corporate network",
+        "clueHints": {
+          "strong": [
+            "Unmanaged device connected to network and immediately began scanning",
+            "Personal device with malware joined corporate WiFi",
+            "BYOD device bypassed NAC and accessed sensitive resources"
+          ],
+          "partial": [
+            "New device appeared on network around incident time",
+            "Unregistered MAC address communicating with internal systems",
+            "Wireless network shows unknown device connection"
+          ],
+          "weak": [
+            "Some new devices joined the network",
+            "BYOD segment shows activity",
+            "Wireless traffic patterns slightly unusual"
+          ]
+        }
+      },
+      "009": {
+        "name": "External Service Exploitation",
+        "description": "Attacker exploited known CVE in internet-facing service",
+        "clueHints": {
+          "strong": [
+            "Vulnerability scanner detected critical CVE on internet-facing service",
+            "Exploit traffic pattern matches known vulnerability in external service",
+            "External service crashed and restarted with attacker payload"
+          ],
+          "partial": [
+            "External service showing unusual behavior after restart",
+            "Logs show unexpected input to internet-facing application",
+            "Patch status shows external service was behind on updates"
+          ],
+          "weak": [
+            "Some external services need patching",
+            "Internet-facing systems show normal traffic",
+            "Vulnerability scan results pending review"
+          ]
+        }
+      },
+      "010": {
+        "name": "Credential Stuffing",
+        "description": "Attacker used credentials leaked from other breaches",
+        "clueHints": {
+          "strong": [
+            "Authentication attempts using credentials from known breach database",
+            "Login attempts from botnet IP addresses with valid username/password pairs",
+            "Multiple accounts compromised using passwords exposed in previous breaches"
+          ],
+          "partial": [
+            "Unusual login success rate from external IPs",
+            "Some accounts accessed from unexpected locations",
+            "Authentication logs show distributed login attempts"
+          ],
+          "weak": [
+            "Some external authentication attempts",
+            "Login volume from internet slightly elevated",
+            "A few accounts accessed from new locations"
+          ]
+        }
+      }
+    },
+
+    "pivot": {
+      "011": {
+        "name": "Internal Password Spray",
+        "description": "Attacker sprayed passwords against internal systems after initial foothold",
+        "clueHints": {
+          "strong": [
+            "Domain controller logs show failed authentication across many accounts from single host",
+            "Internal workstation attempting to authenticate to many systems rapidly",
+            "Service account credentials being tested against multiple targets"
+          ],
+          "partial": [
+            "Elevated authentication failures from internal source",
+            "Workstation showing unusual authentication patterns",
+            "Some lateral authentication attempts observed"
+          ],
+          "weak": [
+            "Internal authentication volume slightly elevated",
+            "Some failed logins from workstations",
+            "Active Directory showing normal activity"
+          ]
+        }
+      },
+      "012": {
+        "name": "Kerberoasting",
+        "description": "Attacker extracted and cracked service account credentials from AD",
+        "clueHints": {
+          "strong": [
+            "Excessive TGS requests for service accounts from single user",
+            "Kerberos ticket requests for SPNs associated with service accounts",
+            "AS-REP responses captured for accounts with pre-auth disabled"
+          ],
+          "partial": [
+            "Unusual Kerberos activity in domain controller logs",
+            "Service account tickets requested from unexpected source",
+            "Some encrypted ticket data being extracted"
+          ],
+          "weak": [
+            "Kerberos traffic patterns look normal",
+            "Some service ticket requests in logs",
+            "Active Directory authentication functioning"
+          ]
+        }
+      },
+      "013": {
+        "name": "Broadcast/Multicast Protocol Poisoning",
+        "description": "Attacker poisoned LLMNR/NBT-NS to capture credentials on network",
+        "clueHints": {
+          "strong": [
+            "LLMNR/NBT-NS responses coming from non-DNS server",
+            "ARP spoofing detected - multiple MACs claiming same IP",
+            "Responder-like tool captured hashes on the network"
+          ],
+          "partial": [
+            "Unusual broadcast traffic on local segments",
+            "Name resolution behaving inconsistently",
+            "Some systems resolving names through unexpected hosts"
+          ],
+          "weak": [
+            "Broadcast traffic looks normal",
+            "Network resolution functioning",
+            "ARP tables appear consistent"
+          ]
+        }
+      },
+      "014": {
+        "name": "Weaponizing Active Directory",
+        "description": "Attacker enumerated AD to find attack paths to high-value targets",
+        "clueHints": {
+          "strong": [
+            "BloodHound-style LDAP queries enumerating AD permissions and trusts",
+            "Excessive AD object enumeration from single source",
+            "Attack path from compromised user to Domain Admin identified"
+          ],
+          "partial": [
+            "Unusual LDAP query patterns against domain controllers",
+            "AD enumeration activity from workstation",
+            "Group membership changes or permission queries elevated"
+          ],
+          "weak": [
+            "LDAP traffic looks normal",
+            "Some AD queries in logs",
+            "Active Directory functioning normally"
+          ]
+        }
+      },
+      "015": {
+        "name": "Credential Harvesting",
+        "description": "Attacker dumped and reused credentials across internal systems",
+        "clueHints": {
+          "strong": [
+            "Credentials dumped from memory used to access additional systems",
+            "Mimikatz-style tool artifacts found in memory dump",
+            "Same credentials appearing on multiple systems simultaneously"
+          ],
+          "partial": [
+            "LSASS process accessed by unexpected process",
+            "Credential material potentially extracted from system",
+            "Authentication with same account from multiple hosts"
+          ],
+          "weak": [
+            "Some credential-related activity in logs",
+            "Memory analysis inconclusive",
+            "Normal authentication patterns observed"
+          ]
+        }
+      },
+      "016": {
+        "name": "New Service Creation/Modification",
+        "description": "Attacker created or modified Windows service for lateral movement",
+        "clueHints": {
+          "strong": [
+            "New Windows service created with suspicious command line",
+            "Existing service modified to execute attacker payload",
+            "Service binary replaced with malicious version"
+          ],
+          "partial": [
+            "Service configuration changed recently",
+            "New service registered around incident timeframe",
+            "Service executing from unusual path"
+          ],
+          "weak": [
+            "Some service events in logs",
+            "Services functioning normally",
+            "Standard service activity observed"
+          ]
+        }
+      },
+      "017": {
+        "name": "Local Privilege Escalation (LPE)",
+        "description": "Attacker exploited local vulnerability to gain higher privileges",
+        "clueHints": {
+          "strong": [
+            "User process suddenly gained SYSTEM privileges",
+            "Known privilege escalation exploit artifacts detected",
+            "Token manipulation or impersonation detected"
+          ],
+          "partial": [
+            "Process running with higher privileges than expected",
+            "Unusual privilege usage patterns on endpoint",
+            "Some escalation indicators in logs"
+          ],
+          "weak": [
+            "Privilege levels look normal",
+            "Standard user activity observed",
+            "No obvious escalation detected"
+          ]
+        }
+      }
+    },
+
+    "persist": {
+      "018": {
+        "name": "Malicious Service",
+        "description": "Attacker installed persistent service that runs on boot",
+        "clueHints": {
+          "strong": [
+            "Persistent service running encoded PowerShell on startup",
+            "Service with random name executing from temp directory",
+            "Autostart service not present in baseline configuration"
+          ],
+          "partial": [
+            "New service added that wasn't in previous baseline",
+            "Service running with unusual parameters",
+            "Startup services list shows additions"
+          ],
+          "weak": [
+            "Services look mostly normal",
+            "Some minor changes to service configuration",
+            "Baseline comparison shows minor differences"
+          ]
+        }
+      },
+      "019": {
+        "name": "Dynamic Link Library (DLL) Hijacking",
+        "description": "Attacker using DLL hijacking or injection for persistence",
+        "clueHints": {
+          "strong": [
+            "Malicious DLL loaded by legitimate process via search order hijacking",
+            "Unsigned DLL in system path being loaded by trusted application",
+            "DLL injection detected in running process memory"
+          ],
+          "partial": [
+            "Unexpected DLL loaded by system process",
+            "DLL file hash doesn't match known good",
+            "Some DLL loading anomalies detected"
+          ],
+          "weak": [
+            "DLL loading patterns look normal",
+            "Some unsigned DLLs present (common)",
+            "Process loading expected libraries"
+          ]
+        }
+      },
+      "020": {
+        "name": "Malicious Driver",
+        "description": "Attacker installed kernel driver for deep persistence",
+        "clueHints": {
+          "strong": [
+            "Kernel driver loaded that isn't in trusted driver list",
+            "Rootkit-style driver hiding processes or files",
+            "Unsigned driver installed on system"
+          ],
+          "partial": [
+            "New driver installed recently",
+            "Driver loading from unusual location",
+            "Some kernel-mode anomalies detected"
+          ],
+          "weak": [
+            "Drivers look mostly normal",
+            "Some driver activity in logs",
+            "Kernel integrity appears intact"
+          ]
+        }
+      },
+      "021": {
+        "name": "New User Added",
+        "description": "Attacker created new user account for persistent access",
+        "clueHints": {
+          "strong": [
+            "Local admin account created that wasn't authorized",
+            "Domain account added to privileged group by attacker",
+            "New user account active during incident with no HR record"
+          ],
+          "partial": [
+            "Recent account creation without corresponding ticket",
+            "User added to group outside normal process",
+            "Account showing activity but minimal profile"
+          ],
+          "weak": [
+            "User accounts look normal",
+            "Some account changes in logs",
+            "Account management appears routine"
+          ]
+        }
+      },
+      "022": {
+        "name": "Application Shimming",
+        "description": "Attacker using Windows shim database for persistence",
+        "clueHints": {
+          "strong": [
+            "Custom shim database injecting code into applications",
+            "Shim configuration persisting attacker payload",
+            "Application compatibility shim used for code execution"
+          ],
+          "partial": [
+            "Unexpected shim database files present",
+            "Application behavior modified by shim",
+            "Shim-related registry keys changed"
+          ],
+          "weak": [
+            "Application compatibility layer active",
+            "Some shims present (may be legitimate)",
+            "Applications running with compatibility mode"
+          ]
+        }
+      },
+      "023": {
+        "name": "Malicious Browser Plugins",
+        "description": "Attacker installed browser extension that persists across sessions",
+        "clueHints": {
+          "strong": [
+            "Browser extension exfiltrating credentials to external server",
+            "Unauthorized extension installed with excessive permissions",
+            "Plugin injecting content into banking websites"
+          ],
+          "partial": [
+            "Browser extension not on approved list",
+            "Plugin with suspicious permissions installed",
+            "Browser behavior slightly modified"
+          ],
+          "weak": [
+            "Browser extensions present",
+            "Some browser activity in logs",
+            "Web browsing looks normal"
+          ]
+        }
+      },
+      "024": {
+        "name": "Logon Scripts",
+        "description": "Attacker modified logon scripts to execute on user login",
+        "clueHints": {
+          "strong": [
+            "Malicious logon script added to user or GPO",
+            "Script executing attacker payload on every user login",
+            "Logon script modified to include backdoor command"
+          ],
+          "partial": [
+            "Logon script changed recently",
+            "GPO modifications affecting login process",
+            "Script content updated outside change window"
+          ],
+          "weak": [
+            "Logon scripts functioning normally",
+            "Some GPO activity in logs",
+            "Login process appears standard"
+          ]
+        }
+      },
+      "025": {
+        "name": "Malicious Firmware",
+        "description": "Attacker modified UEFI/BIOS firmware for persistence below OS",
+        "clueHints": {
+          "strong": [
+            "UEFI/BIOS firmware modified with persistent implant",
+            "Bootkit detected surviving OS reinstall",
+            "Firmware hash doesn't match vendor baseline"
+          ],
+          "partial": [
+            "Firmware version unexpected for hardware",
+            "Boot process showing anomalies",
+            "Some low-level persistence indicators"
+          ],
+          "weak": [
+            "Firmware appears normal",
+            "Boot process functioning",
+            "Hardware seems unmodified"
+          ]
+        }
+      },
+      "026": {
+        "name": "Accessibility Features",
+        "description": "Attacker replaced accessibility executables for login screen access",
+        "clueHints": {
+          "strong": [
+            "Sticky Keys executable replaced with cmd.exe",
+            "Accessibility feature spawning shell at login screen",
+            "IFEO debugger key pointing to attacker binary"
+          ],
+          "partial": [
+            "Accessibility executables modified recently",
+            "Registry keys for accessibility tools changed",
+            "Login screen behaving unusually"
+          ],
+          "weak": [
+            "Accessibility features present",
+            "Some system binary activity",
+            "Login screen functioning normally"
+          ]
+        }
+      }
+    },
+
+    "c2": {
+      "027": {
+        "name": "HTTP as Exfil",
+        "description": "Attacker using standard HTTP for command and control and data exfiltration",
+        "clueHints": {
+          "strong": [
+            "Periodic HTTP beacons to external IP with encoded data in URI",
+            "Large HTTP POST requests to unknown domain at regular intervals",
+            "HTTP traffic pattern matches known C2 framework"
+          ],
+          "partial": [
+            "Unusual HTTP traffic to external hosts",
+            "Periodic connections to IP not in baseline",
+            "Some HTTP traffic with encoded payloads"
+          ],
+          "weak": [
+            "HTTP traffic looks mostly normal",
+            "Some external web connections",
+            "Web browsing patterns present"
+          ]
+        }
+      },
+      "028": {
+        "name": "HTTPS as Exfil",
+        "description": "Attacker using encrypted HTTPS for stealthy C2 communications",
+        "clueHints": {
+          "strong": [
+            "HTTPS connections to recently registered domain at regular intervals",
+            "Certificate for C2 domain self-signed or from suspicious CA",
+            "JA3 hash matches known malware family"
+          ],
+          "partial": [
+            "Encrypted traffic to unusual destinations",
+            "TLS connections with suspicious certificate",
+            "Periodic HTTPS beacons detected"
+          ],
+          "weak": [
+            "HTTPS traffic looks normal",
+            "Some encrypted connections to external hosts",
+            "TLS traffic present in logs"
+          ]
+        }
+      },
+      "029": {
+        "name": "Domain Name System (DNS) as C2",
+        "description": "Attacker tunneling C2 traffic through DNS queries and responses",
+        "clueHints": {
+          "strong": [
+            "TXT record queries with base64 encoded data to external domain",
+            "Extremely long DNS queries indicating tunneling",
+            "DNS traffic volume to single domain far exceeds normal"
+          ],
+          "partial": [
+            "Unusual DNS query patterns detected",
+            "DNS requests to recently registered domain",
+            "Some DNS traffic with suspicious characteristics"
+          ],
+          "weak": [
+            "DNS traffic looks mostly normal",
+            "Some external DNS queries",
+            "Name resolution functioning"
+          ]
+        }
+      },
+      "030": {
+        "name": "Background Intelligent Transfer Service (BITS) as Exfil",
+        "description": "Attacker abusing BITS for data movement",
+        "clueHints": {
+          "strong": [
+            "BITS job transferring data to external host",
+            "Background transfer service used for payload download",
+            "Persistent BITS job surviving reboot"
+          ],
+          "partial": [
+            "BITS activity detected outside Windows Update",
+            "Background transfer to unusual destination",
+            "BITS job created by non-standard process"
+          ],
+          "weak": [
+            "BITS service running (normal)",
+            "Some background transfer activity",
+            "Windows Update functioning"
+          ]
+        }
+      },
+      "031": {
+        "name": "Cloud-Based Services as Exfil",
+        "description": "Attacker using legitimate cloud services for C2 to blend in",
+        "clueHints": {
+          "strong": [
+            "Attacker commands being received via cloud service API",
+            "Data exfiltrated through legitimate cloud storage",
+            "Malware using cloud service for command and control"
+          ],
+          "partial": [
+            "Unusual cloud service API usage",
+            "Cloud service access patterns anomalous",
+            "Legitimate service used in suspicious manner"
+          ],
+          "weak": [
+            "Cloud service access present",
+            "Cloud services in use",
+            "Normal web application traffic"
+          ]
+        }
+      },
+      "032": {
+        "name": "Domain Fronting as C2",
+        "description": "Attacker hiding C2 behind legitimate CDN domains",
+        "clueHints": {
+          "strong": [
+            "HTTPS traffic to CDN with different Host header than SNI",
+            "Domain fronting technique hiding C2 behind legitimate domain",
+            "Traffic appearing to go to trusted CDN actually reaching attacker"
+          ],
+          "partial": [
+            "CDN traffic with mismatched headers",
+            "HTTPS connections to CDN with suspicious patterns",
+            "Some domain fronting indicators detected"
+          ],
+          "weak": [
+            "CDN traffic present (normal)",
+            "HTTPS to cloud providers",
+            "Content delivery network in use"
+          ]
+        }
+      }
+    }
+  },
+
+  "injects": {
+    "046": {
+      "name": "False Alarm: It was a Penetration Test",
+      "type": "neutral",
+      "effect": "False alarm! The 'attack' was an authorized penetration test. Game Over - but no breach occurred.",
+      "action": "gameover"
+    },
+    "047": {
+      "name": "Data Uploaded to Pastebin",
+      "type": "negative",
+      "effect": "The stakes just got higher. Sensitive data has been leaked. Pressure is on!",
+      "action": "narrative"
+    },
+    "048": {
+      "name": "Analyst Returns from Incident Response Training",
+      "type": "positive",
+      "effect": "+3 bonus on your next roll! Fresh IR skills on deck.",
+      "action": "bonus"
+    },
+    "049": {
+      "name": "Policy? What Policy?",
+      "type": "negative",
+      "effect": "Compliance nightmare! Missing documentation slows down your response. Lose 1 turn.",
+      "action": "lose_turn"
+    },
+    "050": {
+      "name": "Luck of the SOC",
+      "type": "positive",
+      "effect": "Lucky break! Your next roll gets +5 bonus.",
+      "action": "bonus_large"
+    },
+    "051": {
+      "name": "Bobby the Intern Kills The System you are Reviewing",
+      "type": "negative",
+      "effect": "Critical evidence destroyed! Your current investigation lead is lost.",
+      "action": "lose_evidence"
+    },
+    "052": {
+      "name": "Legal Takes Your Most Skilled Handler Into a Meeting to Explain the Incident",
+      "type": "negative",
+      "effect": "Key personnel tied up in meetings. Skip your next investigation action.",
+      "action": "skip_turn"
+    }
+  }
+}

@@ -1,0 +1,315 @@
+<head>
+<title>B&B Shuffle | AI Solo Mode</title>
+<link rel="stylesheet" href="styles.css" >
+<link rel="stylesheet" href="builder-styles.css" >
+<link rel="stylesheet" href="deck-styles.css" >
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Ubuntu:wght@300&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
+
+<link href="lightbox.css" rel="stylesheet" />
+<link href="css/ai-panel.css" rel="stylesheet" />
+<link href="css/soc-theme.css" rel="stylesheet" />
+
+  </head>
+<body>
+<!-- SOC Theme Animated Background Elements -->
+<div class="scanline-overlay"></div>
+<div class="particle-container">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+<div class="corner-decoration top-left"></div>
+<div class="corner-decoration top-right"></div>
+<div class="corner-decoration bottom-left"></div>
+<div class="corner-decoration bottom-right"></div>
+<div class="data-stream"></div>
+<!-- End SOC Theme Elements -->
+<div id="viewrec">
+ B&B Shuffle - AI Solo Mode <div id="version">Card list: </div><div id="date">Rev Date: </div>
+    <button id="deckselectoropen" class="open-button" onclick="opendeckselector()">Choose Deck</button>
+</div>
+<div class="form-popup" id="myForm" accept-charset=utf-8>
+        <form class="form-container" onsubmit="updatedeck(deck.value);">
+            Available Decks: <br>
+            <input type="radio" id="corev1" name="deck" value="CoreV1" ><label for="corev1">CoreV1</label><br>
+            <input type="radio" id="corev21" name="deck" value="CoreV21" ><label for="corev21">CoreV2.1</label><br>
+            <input type="radio" id="corev3" name="deck" value="CoreV3" ><label for="corev3">CoreV3</label><br>
+            <input type="radio" id="icsotV1" name="deck" value="ICSOT" ><label for="icsotV1">ICS/OTv1</label><br>
+            <br>
+        <button type="submit" class="btn" >Submit</button>
+        <button type="button" class="btn cancel" onclick="closedeckselector()">Close Deck Selector</button>
+        </form>
+    </div>
+<!--recommendations-->
+<div id="viewrecright">
+ Best viewed at 1920x1080
+ <br>
+</div>
+<div id="solution">
+  DM Controls/Toggles:
+  <button onclick="diceboxtoggle()"> D20</button>
+  <button onclick="notestoggle()"> Notes</button>
+  |
+  <button onclick="initinjectstoggle() ">Starting Condition</button>
+  <button onclick="injectstoggle()"> Injects</button>
+  |
+
+
+  <button onclick="solutiontoggle()"> Solution</button>
+  <button onclick="scenariotoggle()">Scenario Tools</button>
+  <div id="dm_solution" style="display:none;">
+      <div class="solution" id="dma"><div class="warn">No Initial Compromise</div></div>
+      <div class="solution" id="dmb"><div class="warn">No Pivot & Escalate</div></div>
+      <div class="solution" id="dmc"><div class="warn">No C2 & Exfil</div></div>
+      <div class="solution" id="dmd"><div class="warn">No Persistence</div></div>
+  </div>
+   <div id="dm_scenario" style="display:none;">
+       Scenario Tools:
+        <button onClick="rando()">Random</button>
+        <button onClick="customtoggle()">Custom</button> |
+        <button onclick="flipBack()"> Flip Scenario</button>
+        <button onClick='window.location.href=window.location.href'>Refresh Page</button>
+   </div>
+</div>
+
+<!-- Scenario Builder Menu -->
+<div id="builder">
+    Scenario Builder
+    <button onclick="boxtoggle('ic');buildscenemenu('ic');">Initial Compromise</button>
+    <button onclick="boxtoggle('pv');buildscenemenu('pv');">Pivot</button>
+    <button onclick="boxtoggle('c2');buildscenemenu('c2');">C2</button>
+    <button onclick="boxtoggle('ps');buildscenemenu('ps');">Persist</button>
+    |
+    <button onclick="boxtoggle('proc');buildprocmenu();">Procedures</button>
+    <button onclick="boxtoggle('start');buildinjmenu();">Starting Cond</button>
+    |
+    <button onClick="customtoggle()">Close</button>
+    <div id="ic">Inital Compromise</div>
+    <div id="pv">Pivot</div>
+    <div id="c2">C2 & Exfil</div>
+    <div id="ps">Persist</div>
+    <div id="proc">Procedures</div>
+    <div id="start">Starting Condition</div>
+</div>
+
+<!-- SCENARIO CARDS -->
+<header>
+<h1 tabindex="0" class="title">SCENARIO</h1></header>
+    <section class="cards">
+
+      
+
+      <div class="cards__single">
+        <div id="inita" class="cards__front">
+
+        </div>
+        <div class="cards__back">
+          <div class='init' id="a">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cards__single">
+        <div id="initb"  class="cards__front">
+
+        </div>
+        <div class="cards__back">
+          <div class='init' id="b">
+
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="cards__single">
+        <div id="initc"  class="cards__front">
+
+        </div>
+        <div class="cards__back">
+          <div class='init' id="c">
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="cards__single">
+        <div id="initd"  class="cards__front">
+
+        </div>
+        <div class="cards__back">
+          <div class='init' id="d">
+
+          </div>
+        </div>
+      </div>
+
+<br>
+
+
+    </section>
+
+<!-- PROCEDURE CARDS -->
+<header>
+<center>
+  <h1 tabindex="0" class="title">PROCEDURES</h1></header>
+
+Established Procedures: 
+    <div class="establishedprocs" id="output"></div>
+    <div style="clear:both; margin-bottom:10px;"></div>
+Other Procedures: 
+    <div class="otherprocs" id="remainder"></div>
+</center>
+<div style="clear:both; margin-bottom:10px;"></div>
+
+<!--INJECT BOX-->
+<div id="injectdiv">
+    <div id="injectdivheader">
+    <header>
+      <h1 tabindex="0" class="title">INJECTS</h1></header>
+    </div>
+    <div id="something"></div>
+    <input type="button" onclick="update_ins()" value="DRAW INJECT"/>
+    <input type="button" onclick="rem_ins()" value="CLEAR"/>
+    <div >
+        <div  id="e">
+
+        </div>
+    </div>
+</div>
+
+
+<!-- INIT INJECT -->
+<div id="initinject">
+  <div id="initinjectheader">
+    <header>
+    <h2 tabindex="0" >Starting Condition</h2></header></div>
+    <div class="initinject" id="injectbox">
+        <button onClick="randcondition()">Random Condition</button> <button onClick="customtoggle();boxtoggle('start');buildinjmenu()">Custom Condition</button>
+    </div>
+</div>
+
+    <!-- FLIP SCRIPT-->
+    <script type="text/javascript" src="flip-script.js"></script>
+
+    <!-- CARD SCRIPT-->
+    <script type="text/javascript" src="card-script.js"></script>
+
+<hr>
+
+<!-- Game Progress -->
+<div id="mydiv">
+  <div id="mydivheader">
+    <header>
+    <h1 tabindex="0" >GAME PROGRESS</h1></header></div>
+          <span id="button"><input type="button" onclick="roll_dice(0)" value="Roll Dice"/></span>
+          <span id="button2"><input type="button" onclick="roll_dice(3)" value="Roll Dice (+3)"/></span>
+          <span id="button3"><button onClick='addturn()'>Add Extra Turn</button></span>
+          <span id="button4"><button onClick='removeturn()'>Remove Turn</button></span>
+    <div class="dice" id="dice_box">
+        <div id="dice">
+
+        </div>
+        <div id="message"></div>
+        <div id="fails"></div>
+    </div>
+    <hr>
+    <div class="turn">TURNS REMAINING#:
+        <div id="turn">10</div>
+        <div id="turn_message"></div>
+      </div>
+
+      <div id="endgame"></div>
+</div>
+
+<!-- Game Progress -->
+<div id="dicebox">
+  <div id="diceboxheader">
+    <header>
+    <h1 tabindex="0" >DiceBox</h1></header></div>
+          <span id="button"><input type="button" onclick="roll_d20(0)" value="Roll D20"/></span>
+          <span id="button3"></span>
+    <div class="dice" id="dice_box">
+        <div id="d20">
+        </div>
+    </div>
+</div>
+
+<!-- GM Notes -->
+<div id="gmnotes">
+  <div id="gmnotesheader">
+    <header>
+    <h1 tabindex="0" >NOTES</h1></header></div>
+    <hr>
+    <textarea id="notes" rows="2" cols="13">((Type Here))
+  </textarea>
+      <div id="endgame"></div>
+</div>
+
+
+<!-- COUNTERS -->
+<div id="counter1" class="counter">1</div>
+<div id="counter2" class="counter">2</div>
+<div id="counter3" class="counter">3</div>
+
+<!-- HOLD COUNTER -->
+<div id="hold1" class="xcounter">x</div>
+<div id="hold2" class="xcounter">x</div>
+<div id="hold3" class="xcounter">x</div>
+
+
+<!-- ATTRIBUTION -->
+ <div id="copyright">
+
+ </div>
+
+
+
+<script src="lightbox.js"></script>
+  <!-- DICE SCRIPT-->
+<script type="text/javascript" src="dice-script.js"></script>
+<script type="text/javascript" src="ui-script.js"></script>
+<script type="text/javascript" src="ui-builder.js"></script>
+<script type="text/javascript" src="deck-script.js"></script>
+
+<!-- AI Solo Mode Scripts (load in order) -->
+<script type="text/javascript" src="js/ai-settings.js"></script>
+<script type="text/javascript" src="js/ai-prompts.js"></script>
+<script type="text/javascript" src="js/ai-llm-service.js"></script>
+<script type="text/javascript" src="js/ai-master.js"></script>
+
+<script type="text/javascript">
+
+  console.log("entered the new script");
+  selectedDeck = localStorage.getItem("deckKey");
+
+  if (selectedDeck == null)
+  {
+    selectedDeck = "CoreV21";
+    console.log("deck is not found/initilized, setting to CoreV21");
+  }
+
+  function checkBuild() {
+  if (finishedBuild === true) {
+    //updatedeck(selectedDeck, true);
+    rando();
+  } else {
+    setTimeout(checkBuild, 1000);
+  }
+}
+
+// Start checking if we finished building
+checkBuild();
+  
+  
+
+</script>

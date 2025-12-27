@@ -1,0 +1,684 @@
+/**
+ * SOC Theme - Futuristic Security Operations Center
+ * Dark mode with green/blue accents and animated background
+ * Does not modify card styles - only background and UI elements
+ */
+
+/* ===== CSS Variables ===== */
+:root {
+  --soc-bg-dark: #0a0a1a;
+  --soc-bg-medium: #0d1b2a;
+  --soc-bg-light: #1b263b;
+  --soc-accent-green: #9FEF00;
+  --soc-accent-cyan: #00ff88;
+  --soc-accent-blue: #0066ff;
+  --soc-text-primary: #e0e0e0;
+  --soc-text-secondary: #00ff88;
+  --soc-text-muted: #6a7a8a;
+  --soc-glow-green: rgba(159, 239, 0, 0.4);
+  --soc-glow-cyan: rgba(0, 255, 136, 0.3);
+  --soc-panel-bg: rgba(13, 27, 42, 0.95);
+  --soc-border: rgba(159, 239, 0, 0.3);
+}
+
+/* ===== Base Body Styles ===== */
+body {
+  background: var(--soc-bg-dark) !important;
+  background-image: url('../img/lab_gif.gif') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Dark Overlay for Readability ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* ===== Optional Vignette Effect ===== */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* ===== Scanline Effect ===== */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  animation: scanlines 0.1s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+/* ===== Floating Particles ===== */
+.particle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--soc-accent-green);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 15s infinite ease-in-out;
+  box-shadow: 0 0 10px var(--soc-glow-green);
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 18s; }
+.particle:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 14s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 16s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 20s; }
+.particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 13s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 2.5s; animation-duration: 17s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 1.5s; animation-duration: 15s; }
+.particle:nth-child(9) { left: 90%; animation-delay: 4.5s; animation-duration: 19s; }
+.particle:nth-child(10) { left: 95%; animation-delay: 0.5s; animation-duration: 11s; }
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+    transform: translateY(90vh) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+    transform: translateY(10vh) scale(1);
+  }
+  100% {
+    transform: translateY(-10vh) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ===== Corner Decorations ===== */
+.corner-decoration {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.corner-decoration.top-left {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid var(--soc-accent-green);
+  border-left: 2px solid var(--soc-accent-green);
+  animation: cornerPulse 3s ease-in-out infinite;
+}
+
+.corner-decoration.top-right {
+  top: 10px;
+  right: 400px; /* Account for AI panel */
+  border-top: 2px solid var(--soc-accent-green);
+  border-right: 2px solid var(--soc-accent-green);
+  animation: cornerPulse 3s ease-in-out infinite 0.5s;
+}
+
+.corner-decoration.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 2px solid var(--soc-accent-green);
+  border-left: 2px solid var(--soc-accent-green);
+  animation: cornerPulse 3s ease-in-out infinite 1s;
+}
+
+.corner-decoration.bottom-right {
+  bottom: 10px;
+  right: 400px; /* Account for AI panel */
+  border-bottom: 2px solid var(--soc-accent-green);
+  border-right: 2px solid var(--soc-accent-green);
+  animation: cornerPulse 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes cornerPulse {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 5px var(--soc-glow-green);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px var(--soc-glow-green);
+  }
+}
+
+/* ===== Title Styles ===== */
+.title {
+  color: var(--soc-accent-green) !important;
+  text-shadow: 0 0 10px var(--soc-glow-green), 0 0 20px var(--soc-glow-green);
+  letter-spacing: 3px;
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace !important;
+  font-weight: 700 !important;
+  font-size: 28px !important;
+}
+
+h1, h2, h3 {
+  color: var(--soc-text-primary);
+}
+
+/* ===== Top Info Bars ===== */
+#viewrec {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(0, 255, 136, 0.05) !important;
+}
+
+#viewrecright {
+  display: none !important;
+}
+
+/* ===== DM Controls Panel ===== */
+#solution {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 15px var(--soc-glow-green) !important;
+}
+
+#solution button {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%);
+  color: var(--soc-text-primary);
+  border: 1px solid var(--soc-border);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+#solution button:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%);
+  color: #000;
+  border-color: var(--soc-accent-green);
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+/* ===== Game Progress Panel ===== */
+#mydiv {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+#mydivheader {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-accent-blue) 100%) !important;
+  border-bottom: 2px solid var(--soc-accent-green);
+}
+
+#mydiv input[type="button"],
+#mydiv button {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%);
+  color: var(--soc-text-primary);
+  border: 1px solid var(--soc-border);
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Ubuntu', sans-serif;
+  margin: 5px;
+}
+
+#mydiv input[type="button"]:hover,
+#mydiv button:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%);
+  color: #000;
+  border-color: var(--soc-accent-green);
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+#turn {
+  color: var(--soc-accent-green) !important;
+  text-shadow: 0 0 10px var(--soc-glow-green);
+  font-size: 3em;
+  font-weight: bold;
+}
+
+#message, #fails, #turn_message {
+  color: var(--soc-text-primary);
+}
+
+.success {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.3) 0%, rgba(0, 100, 50, 0.3) 100%) !important;
+  border: 1px solid var(--soc-accent-cyan);
+  color: var(--soc-accent-cyan) !important;
+}
+
+.fail {
+  background: linear-gradient(135deg, rgba(255, 68, 68, 0.3) 0%, rgba(100, 20, 20, 0.3) 100%) !important;
+  border: 1px solid #ff4444;
+  color: #ff6666 !important;
+}
+
+/* ===== Dice Box ===== */
+#dicebox {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+#diceboxheader {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-accent-blue) 100%) !important;
+  border-bottom: 2px solid var(--soc-accent-green);
+}
+
+#dicebox input[type="button"] {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%);
+  color: var(--soc-text-primary);
+  border: 1px solid var(--soc-border);
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#dicebox input[type="button"]:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%);
+  color: #000;
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+/* ===== Inject Panel ===== */
+#injectdiv {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid rgba(255, 68, 68, 0.5) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 68, 68, 0.3) !important;
+}
+
+#injectdivheader {
+  background: linear-gradient(135deg, #4a1a1a 0%, #2a0a0a 100%) !important;
+  border-bottom: 2px solid #ff4444;
+}
+
+#injectdiv input[type="button"] {
+  background: linear-gradient(135deg, #4a1a1a 0%, #2a0a0a 100%);
+  color: #ff6666;
+  border: 1px solid #ff4444;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#injectdiv input[type="button"]:hover {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+}
+
+/* ===== Init Inject Panel ===== */
+#initinject {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid rgba(255, 68, 68, 0.5) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 68, 68, 0.3) !important;
+}
+
+#initinjectheader {
+  background: linear-gradient(135deg, #4a1a1a 0%, #2a0a0a 100%) !important;
+  border-bottom: 2px solid #ff4444;
+}
+
+#initinject button {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%);
+  color: var(--soc-text-primary);
+  border: 1px solid var(--soc-border);
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#initinject button:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%);
+  color: #000;
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+/* ===== GM Notes ===== */
+#gmnotes {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+#gmnotesheader {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, #634e18 100%) !important;
+  border-bottom: 2px solid #ffaa00;
+}
+
+#gmnotes textarea {
+  background: var(--soc-bg-dark) !important;
+  color: var(--soc-accent-cyan) !important;
+  border: 1px solid var(--soc-border);
+  font-family: 'Ubuntu Mono', monospace;
+}
+
+/* ===== Scenario Builder ===== */
+#builder {
+  background: var(--soc-panel-bg) !important;
+  border: 1px solid var(--soc-border) !important;
+  color: var(--soc-text-primary) !important;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+#builder button {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%);
+  color: var(--soc-text-primary);
+  border: 1px solid var(--soc-border);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 3px;
+}
+
+#builder button:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%);
+  color: #000;
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+/* ===== Deck Selector Form ===== */
+.form-popup {
+  background: transparent !important;
+}
+
+.form-container {
+  background: var(--soc-panel-bg) !important;
+  border: 2px solid var(--soc-accent-green) !important;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px var(--soc-glow-green) !important;
+  color: var(--soc-text-primary) !important;
+  padding: 20px !important;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.form-container label {
+  color: var(--soc-text-primary) !important;
+  cursor: pointer;
+  padding: 5px 10px;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.form-container label:hover {
+  color: var(--soc-accent-green) !important;
+  text-shadow: 0 0 10px var(--soc-glow-green);
+}
+
+/* Radio button styling */
+.form-container input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--soc-accent-green);
+  border-radius: 50%;
+  background: var(--soc-bg-dark);
+  cursor: pointer;
+  vertical-align: middle;
+  margin-right: 5px;
+  transition: all 0.2s ease;
+}
+
+.form-container input[type="radio"]:hover {
+  box-shadow: 0 0 10px var(--soc-glow-green);
+}
+
+.form-container input[type="radio"]:checked {
+  background: var(--soc-accent-green);
+  box-shadow: 0 0 15px var(--soc-glow-green), inset 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.form-container .btn {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%) !important;
+  color: #000 !important;
+  border: none !important;
+  padding: 5px 10px !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.75em !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  margin: 0 3px !important;
+  display: inline-block;
+}
+
+.form-container .btn:hover {
+  box-shadow: 0 0 15px var(--soc-glow-green);
+  transform: translateY(-1px);
+}
+
+.form-container .btn.cancel {
+  background: linear-gradient(135deg, #333 0%, #222 100%) !important;
+  color: var(--soc-text-muted) !important;
+  border: 1px solid #444 !important;
+}
+
+.form-container .btn.cancel:hover {
+  background: linear-gradient(135deg, #4a1a1a 0%, #2a0a0a 100%) !important;
+  color: #ff6666 !important;
+  border-color: #ff4444 !important;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.4);
+}
+
+/* Choose Deck button in top bar */
+#deckselectoropen.open-button {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, var(--soc-bg-medium) 100%) !important;
+  color: var(--soc-text-primary) !important;
+  border: 1px solid var(--soc-border) !important;
+  padding: 8px 16px !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+}
+
+#deckselectoropen.open-button:hover {
+  background: linear-gradient(135deg, var(--soc-accent-green) 0%, #7BC000 100%) !important;
+  color: #000 !important;
+  border-color: var(--soc-accent-green) !important;
+  box-shadow: 0 0 15px var(--soc-glow-green);
+}
+
+/* ===== Counters ===== */
+#counter1, #counter2, #counter3,
+#hold1, #hold2, #hold3 {
+  background: linear-gradient(135deg, var(--soc-bg-light) 0%, #AA1122 100%) !important;
+  border: 3px solid var(--soc-accent-green) !important;
+  color: var(--soc-text-primary) !important;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5), 0 0 10px var(--soc-glow-green) !important;
+}
+
+/* ===== Procedure Cards Background ===== */
+.establishedprocs {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border: 1px dashed var(--soc-border);
+  border-radius: 8px;
+}
+
+.otherprocs {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* ===== Horizontal Rule ===== */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--soc-accent-green), transparent);
+  margin: 20px 0;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--soc-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--soc-bg-light);
+  border-radius: 5px;
+  border: 2px solid var(--soc-bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--soc-accent-green);
+}
+
+/* ===== Status Indicator Animation ===== */
+.status-indicator {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  background: var(--soc-panel-bg);
+  border: 1px solid var(--soc-accent-green);
+  border-radius: 20px;
+  color: var(--soc-accent-green);
+  font-size: 0.8em;
+  font-family: 'Ubuntu Mono', monospace;
+  z-index: 100;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 5px var(--soc-glow-green); }
+  50% { box-shadow: 0 0 20px var(--soc-glow-green); }
+}
+
+/* ===== Glitch Effect (optional - for headers) ===== */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 2s infinite linear alternate-reverse;
+  color: #ff0000;
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 3s infinite linear alternate-reverse;
+  color: #00ffff;
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translateX(-2px); }
+  20% { clip-path: inset(30% 0 60% 0); transform: translateX(2px); }
+  40% { clip-path: inset(70% 0 20% 0); transform: translateX(-1px); }
+  60% { clip-path: inset(10% 0 80% 0); transform: translateX(1px); }
+  80% { clip-path: inset(50% 0 40% 0); transform: translateX(-2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(95% 0 0 0); transform: translateX(2px); }
+  20% { clip-path: inset(60% 0 30% 0); transform: translateX(-2px); }
+  40% { clip-path: inset(20% 0 70% 0); transform: translateX(1px); }
+  60% { clip-path: inset(80% 0 10% 0); transform: translateX(-1px); }
+  80% { clip-path: inset(40% 0 50% 0); transform: translateX(2px); }
+}
+
+/* ===== Data Stream Effect (for ambiance) ===== */
+.data-stream {
+  position: fixed;
+  right: 390px; /* Next to AI panel */
+  top: 0;
+  width: 20px;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.data-stream::before {
+  content: '10110100101011010010101101001010110100101011010010101101001010';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  font-family: 'Ubuntu Mono', monospace;
+  font-size: 10px;
+  color: var(--soc-accent-green);
+  writing-mode: vertical-rl;
+  animation: dataFlow 20s linear infinite;
+}
+
+@keyframes dataFlow {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(50%); }
+}
